@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selamat Ulang Tahun, Sucay 🎂</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="scene" id="scene">
+      <div class="ambient" id="ambient"></div>
+      <div class="balloons" id="balloons">
+        <div class="balloon b1"></div>
+        <div class="balloon b2"></div>
+        <div class="balloon b3"></div>
+        <div class="balloon b4"></div>
+        <div class="balloon b5"></div>
+      </div>
+      <div class="confetti-layer" id="confettiLayer"></div>
+
+      <div class="envelope-wrap" id="envelopeWrap">
+        <div class="envelope-stage">
+          <button
+            class="envelope"
+            id="envelopeBtn"
+            aria-label="Buka kartu ucapan untuk Sucay"
+          >
+            <div class="envelope-back"></div>
+            <div class="envelope-letter-peek"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-seal">♥</div>
+          </button>
+        </div>
+        <p class="hint">Klik amplopnya untuk membuka 💌</p>
+      </div>
+
+      <div class="card" id="card">
+        <div class="cake" aria-hidden="true">
+          <div class="flame"></div>
+          <div class="candle"></div>
+          <div class="drip"></div>
+          <div class="layer layer-2"></div>
+          <div class="layer layer-1"></div>
+        </div>
+
+        <p class="eyebrow">for my sweatheart ~ suci</p>
+        <h1 class="name" id="nameReveal" data-name="Suci Ramadhani">Suci Ramadhani</h1>
+        <h2 class="headline">Selamat Ulang Tahun yang ke 25! 🎉</h2>
+
+        <p class="message" id="messageText"></p>
+
+        <p class="signoff" id="signoffText">— Sayangmu</p>
+
+        <button class="replay-btn" id="replayBtn">🎉 Rayakan Lagi</button>
+      </div>
+    </div>
+    <script>
+      /* =========================================================
+       ✏️ EDIT TEKS KARTU DI SINI
+    ========================================================= */
+      const PESAN =
+        "terimakasih sudah menjadi bagian dari perjalanan yang tidak ada ujungnya, page ini hadiah untuk ulang tahun ayang yang ke 25.. semoga makin dewasa dan makin diberi kesabaran menghadapi semua hal";
+      const PENGIRIM = "— ALFIAN ~ PACARMU";
+
+      document.getElementById("messageText").innerHTML =
+        PESAN.split("\n").join("<br>");
+      document.getElementById("signoffText").textContent = PENGIRIM;
+
+      (function renderName() {
+        const el = document.getElementById("nameReveal");
+        const text = el.dataset.name;
+        el.innerHTML = "";
+        [...text].forEach((ch, i) => {
+          const span = document.createElement("span");
+          span.className = "letter";
+          span.textContent = ch;
+          span.style.animationDelay = i * 0.07 + "s";
+          el.appendChild(span);
+        });
+      })();
+
+      /* ---- partikel hati ambient ---- */
+      (function ambientHearts() {
+        const wrap = document.getElementById("ambient");
+        const glyphs = ["♥", "❀", "✦"];
+        for (let i = 0; i < 16; i++) {
+          const el = document.createElement("span");
+          el.className = "heart-particle";
+          el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+          el.style.left = Math.random() * 100 + "%";
+          el.style.fontSize = 12 + Math.random() * 16 + "px";
+          el.style.animationDuration = 9 + Math.random() * 10 + "s";
+          el.style.animationDelay = Math.random() * 10 + "s";
+          wrap.appendChild(el);
+        }
+      })();
+
+      /* ---- confetti ---- */
+      function burstConfetti(count = 90) {
+        const layer = document.getElementById("confettiLayer");
+        const colors = ["#E0567A", "#CFA15B", "#F7C9D4", "#B73B5C", "#FFD66B"];
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement("div");
+          el.className = "confetti";
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          el.style.background = color;
+          el.style.left = Math.random() * 100 + "%";
+          el.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+          const duration = 2.6 + Math.random() * 2.2;
+          el.style.animationDuration = duration + "s";
+          el.style.animationDelay = Math.random() * 0.4 + "s";
+          layer.appendChild(el);
+          setTimeout(() => el.remove(), (duration + 0.5) * 1000);
+        }
+      }
+
+      /* ---- balon naik ---- */
+      function riseBalloons() {
+        const layer = document.getElementById("balloons");
+        layer.classList.remove("rise");
+        void layer.offsetWidth; // restart animasi
+        layer.classList.add("rise");
+      }
+
+      /* ---- urutan buka amplop ---- */
+      const envelopeBtn = document.getElementById("envelopeBtn");
+      const envelopeWrap = document.getElementById("envelopeWrap");
+      const card = document.getElementById("card");
+
+      envelopeBtn.addEventListener("click", () => {
+        envelopeBtn.disabled = true;
+        envelopeBtn.style.pointerEvents = "none";
+        envelopeBtn.classList.add("unsealed");
+
+        setTimeout(() => envelopeBtn.classList.add("open"), 220);
+
+        setTimeout(() => {
+          envelopeWrap.classList.add("hide");
+          card.classList.add("show");
+          burstConfetti(100);
+          riseBalloons();
+        }, 700);
+      });
+
+      document.getElementById("replayBtn").addEventListener("click", () => {
+        burstConfetti(70);
+        riseBalloons();
+      });
+    </script>
+  </body>
+</html>
