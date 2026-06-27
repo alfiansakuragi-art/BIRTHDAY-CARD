@@ -13,6 +13,7 @@
     />
   </head>
   <body>
+    <audio src="hbd3.mp3" id="music"></audio>
     <div class="scene" id="scene">
       <div class="ambient" id="ambient"></div>
       <div class="balloons" id="balloons">
@@ -61,11 +62,11 @@
       </div>
     </div>
     <script>
-      /* =========================================================
-       ✏️ EDIT TEKS KARTU DI SINI
-    ========================================================= */
+      const music = document.getElementById("music");
+      music.currentTime = 14;
+      
       const PESAN =
-        "terimakasih sudah menjadi bagian dari perjalanan yang tidak ada ujungnya, page ini hadiah untuk ulang tahun ayang yang ke 25.. semoga makin dewasa dan makin diberi kesabaran menghadapi semua hal";
+        "terimakasih sudah menjadi bagian dari perjalanan yang tidak ada ujungnya, page ini hadiah untuk ulang tahun ayang yang ke 24.. semoga makin dewasa dan makin diberi kesabaran menghadapi semua hal";
       const PENGIRIM = "— ALFIAN ~ PACARMU";
 
       document.getElementById("messageText").innerHTML =
@@ -137,6 +138,7 @@
         envelopeBtn.disabled = true;
         envelopeBtn.style.pointerEvents = "none";
         envelopeBtn.classList.add("unsealed");
+        music.play()
 
         setTimeout(() => envelopeBtn.classList.add("open"), 220);
 
